@@ -314,7 +314,12 @@ h1 {
   font-variant-numeric: tabular-nums;
   letter-spacing: -.01em;
 }
-.cd-unit:first-child b { color: var(--accent); }
+.cd-unit:first-child {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cd-unit:first-child b { color: #fff; }
+.cd-unit:first-child span { color: rgba(255, 255, 255, .82); }
 .cd-unit span {
   display: block;
   margin-top: 5px;
@@ -454,9 +459,9 @@ footer {
       <div class="countdown" aria-label="العد التنازلي للإطلاق">
         <p class="cd-label">المتبقي على الإطلاق</p>
         <div class="cd-units">
-          <div class="cd-unit"><b id="cd-days">—</b><span>يوم</span></div>
-          <div class="cd-unit"><b id="cd-hours">—</b><span>ساعة</span></div>
-          <div class="cd-unit"><b id="cd-minutes">—</b><span>دقيقة</span></div>
+          <div class="cd-unit"><b id="cd-days">—</b><span id="cd-days-u">يوم</span></div>
+          <div class="cd-unit"><b id="cd-hours">—</b><span id="cd-hours-u">ساعة</span></div>
+          <div class="cd-unit"><b id="cd-minutes">—</b><span id="cd-minutes-u">دقيقة</span></div>
         </div>
       </div>
 
@@ -483,14 +488,36 @@ footer {
   var dEl = document.getElementById('cd-days');
   var hEl = document.getElementById('cd-hours');
   var mEl = document.getElementById('cd-minutes');
-  if (!dEl || !hEl || !mEl) return;
+  var dU = document.getElementById('cd-days-u');
+  var hU = document.getElementById('cd-hours-u');
+  var mU = document.getElementById('cd-minutes-u');
+  if (!dEl || !hEl || !mEl || !dU || !hU || !mU) return;
+
+  // أحكام العدد والمعدود: 1 مفرد، 2 مثنى، 3-10 جمع، 11+ مفرد منصوب
+  var FORMS = {
+    days:    { one: 'يوم',    two: 'يومان',   few: 'أيام',   many: 'يومًا' },
+    hours:   { one: 'ساعة',   two: 'ساعتان',  few: 'ساعات',  many: 'ساعة' },
+    minutes: { one: 'دقيقة',  two: 'دقيقتان', few: 'دقائق',  many: 'دقيقة' }
+  };
+  function unit(n, f) {
+    if (n <= 1) return f.one;
+    if (n === 2) return f.two;
+    if (n <= 10) return f.few;
+    return f.many;
+  }
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function tick() {
     var diff = target - Date.now();
     if (diff < 0) diff = 0;
-    dEl.textContent = pad(Math.floor(diff / 86400000));
-    hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor((diff % 86400000) / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    dEl.textContent = pad(d);
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    dU.textContent = unit(d, FORMS.days);
+    hU.textContent = unit(h, FORMS.hours);
+    mU.textContent = unit(m, FORMS.minutes);
   }
   tick();
   setInterval(tick, 10000);
