@@ -563,7 +563,7 @@ footer {
   var btn = document.getElementById('share-btn');
   var note = document.getElementById('share-note');
   if (!btn) return;
-  var url = 'https://launch.basirah.me/';
+  var url = location.href.split('#')[0];
   var data = { title: 'إطلاق محكي عُمان', text: 'نوثّق المحكي، لنحفظ الموروث', url: url };
 
   btn.addEventListener('click', async function () {
