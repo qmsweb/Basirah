@@ -216,11 +216,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 
 @media (max-width: 640px) {
-  .f1 { --w: 52px; --o: .18; }
-  .f2 { --w: 34px; --o: .14; }
-  .f3 { --w: 26px; --o: .13; }
-  .f4 { --w: 30px; top: 30%; --o: .12; }
-  .f5 { --w: 28px; --o: .13; }
+  .f1 { --w: 52px; --o: .18; top: 1%; inset-inline-end: 1%; }
+  .f2 { --w: 34px; --o: .14; top: 26%; inset-inline-start: 1%; }
+  .f3 { --w: 26px; --o: .13; top: auto; bottom: 30%; inset-inline-end: 12%; }
+  .f4 { --w: 30px; --o: .12; top: 56%; inset-inline-start: 3%; }
+  .f5 { --w: 28px; --o: .13; bottom: 4%; inset-inline-end: 6%; }
   .f6, .f7 { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -328,10 +328,29 @@ h1 {
 
 /* ---------- الخاتمة والتذييل ---------- */
 .closing {
+  position: relative;
   max-width: 720px;
   margin: 0 auto;
   padding: clamp(34px, 5vw, 56px) 0;
   text-align: center;
+}
+.closing-floats {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+}
+.closing-floats .hero-float { animation-duration: var(--dur, 27s); }
+.closing > :not(.closing-floats) { position: relative; z-index: 1; }
+.g1 { --w: 44px; top: -24px; inset-inline-end: -2%; --o: .2; --rx: 22deg; --ry: -32deg; --rz: 6deg; --dx: -8px; --dy: 12px; }
+.g2 { --w: 36px; bottom: 6px; inset-inline-start: -3%; --o: .18; --rx: -20deg; --ry: 34deg; --rz: -6deg; --dx: 10px; --dy: -10px; --dur: 23s; --delay: -6s; }
+.g3 { --w: 28px; top: 38%; inset-inline-start: 4%; --o: .13; --rx: 18deg; --ry: 26deg; --rz: 8deg; --dx: 6px; --dy: -12px; --dur: 31s; --delay: -3s; }
+@media (max-width: 640px) {
+  .g1 { --w: 34px; --o: .16; inset-inline-end: -1%; top: -14px; }
+  .g2 { --w: 28px; --o: .14; inset-inline-start: -1%; }
+  .g3 { --w: 22px; --o: .1; }
 }
 .share {
   display: inline-flex;
@@ -426,6 +445,12 @@ footer {
 
   <div class="container">
     <div class="closing">
+      <div class="closing-floats" aria-hidden="true">
+        <span class="hero-float g1"><span class="hf-card"><span class="hf-face hf-front"></span><span class="hf-face hf-back"></span><span class="hf-edge hf-top"></span><span class="hf-edge hf-bottom"></span><span class="hf-edge hf-left"></span><span class="hf-edge hf-right"></span></span></span>
+        <span class="hero-float g2"><span class="hf-card"><span class="hf-face hf-front"></span><span class="hf-face hf-back"></span><span class="hf-edge hf-top"></span><span class="hf-edge hf-bottom"></span><span class="hf-edge hf-left"></span><span class="hf-edge hf-right"></span></span></span>
+        <span class="hero-float g3"><span class="hf-card"><span class="hf-face hf-front"></span><span class="hf-face hf-back"></span><span class="hf-edge hf-top"></span><span class="hf-edge hf-bottom"></span><span class="hf-edge hf-left"></span><span class="hf-edge hf-right"></span></span></span>
+      </div>
+
       <div class="countdown" aria-label="العد التنازلي للإطلاق">
         <p class="cd-label">المتبقي على الإطلاق</p>
         <div class="cd-units">
