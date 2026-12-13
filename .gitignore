@@ -1,0 +1,5 @@
+# ملفات محلية لا تُرفع
+*.local.md
+*.local.txt
+.survey*
+.DS_Store
