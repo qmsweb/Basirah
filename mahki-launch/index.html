@@ -245,23 +245,24 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .hero-inner { max-width: 860px; margin: 0 auto; text-align: center; }
 
 .hero-kicker {
-  margin: 0 0 14px;
+  margin: 0 0 18px;
   color: var(--accent);
   font-size: .86rem;
   font-weight: 500;
   letter-spacing: .01em;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 2px;
   animation: rise .6s var(--ease-out) backwards;
 }
+.kicker-label { font-size: .82rem; opacity: .85; letter-spacing: .02em; }
 .kicker-brand {
   font-family: 'Elgharib Tajarib', 'Readex Pro', sans-serif;
   font-weight: 700;
-  font-size: 1.3em;
-  line-height: 1;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  line-height: 1.25;
   display: inline-block;
-  transform: translateY(2px);
 }
 
 h1 {
@@ -394,7 +395,7 @@ footer {
 
     <div class="container">
       <div class="hero-inner">
-        <p class="hero-kicker">إطلاق <span class="kicker-brand">محكي عُمان</span></p>
+        <p class="hero-kicker"><span class="kicker-label">إطلاق</span><span class="kicker-brand">محكي عُمان</span></p>
         <h1 id="hero-title">نوثّق المحكي، لنحفظ الموروث</h1>
         <p class="lede">
           منصة عمانية تُعنى باللهجة العمانية: معجم مفرداتها وأصولها ومناطقها،
