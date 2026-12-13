@@ -15,7 +15,16 @@
 <meta property="og:site_name" content="محكي عُمان">
 <meta property="og:locale" content="ar_OM">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/ReadexPro-var.woff2">
+<link rel="preload" as="font" type="font/otf" crossorigin href="assets/fonts/ElgharibTajarib-Bold.otf">
 <style>
+@font-face {
+  font-family: 'Elgharib Tajarib';
+  src: url('assets/fonts/ElgharibTajarib-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @font-face {
   font-family: 'Readex Pro';
   src: url('assets/fonts/ReadexPro-var.woff2') format('woff2-variations');
@@ -246,6 +255,15 @@ a { color: var(--accent); text-underline-offset: 3px; }
   gap: 10px;
   animation: rise .6s var(--ease-out) backwards;
 }
+.kicker-brand {
+  font-family: 'Elgharib Tajarib', 'Readex Pro', sans-serif;
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(2px);
+}
+
 .hero-kicker::before, .hero-kicker::after {
   content: "";
   width: 26px;
@@ -464,7 +482,7 @@ footer {
 
     <div class="container">
       <div class="hero-inner">
-        <p class="hero-kicker">إطلاق محكي عُمان</p>
+        <p class="hero-kicker">إطلاق <span class="kicker-brand">محكي عُمان</span></p>
         <h1 id="hero-title">نوثّق المحكي، لنحفظ الموروث</h1>
         <p class="lede">
           منصة عمانية تُعنى باللهجة العمانية: معجم مفرداتها وأصولها ومناطقها،
