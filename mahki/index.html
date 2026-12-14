@@ -500,7 +500,11 @@ h1 {
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .45s var(--ease);
 }
+.phone-frame.show-seal .phone-status { opacity: 1; visibility: visible; }
 .ps-battery { display: inline-flex; align-items: center; gap: 4px; }
 .ps-battery svg { width: 20px; height: 11px; display: block; }
 .ps-wifi { display: inline-flex; align-items: center; }
@@ -533,7 +537,7 @@ h1 {
 }
 .app-tap {
   position: absolute;
-  top: 3.9%;
+  top: 16.4%;
   right: 5%;
   width: 17.5%;
   aspect-ratio: 1;
@@ -570,6 +574,7 @@ h1 {
   .seal-shape { animation: none; }
   .phone-screen img.is-homescreen { transition: none; }
   .phone-seal { transition: none; }
+  .phone-status { transition: none; }
   .phone-screen img.is-app-open { animation: none; }
   .app-tap.is-tapping { animation: none; }
 }
@@ -712,7 +717,7 @@ footer {
         </div>
         <div class="phone-screen" role="img" aria-label="لقطات من صفحات موقع محكي عُمان على الهاتف تتبدل تلقائيًا">
           <span class="app-tap" aria-hidden="true"></span>
-          <img class="is-homescreen is-active" src="assets/img/screens/homescreen.webp" alt="الشاشة الرئيسية للهاتف وعليها تطبيق محكي عُمان" width="1206" height="2467" decoding="async">
+          <img class="is-homescreen is-active" src="assets/img/screens/homescreen.webp" alt="الشاشة الرئيسية للهاتف وعليها تطبيق محكي عُمان" width="1206" height="2473" decoding="async">
           <img src="assets/img/screens/home.webp" alt="الصفحة الرئيسة لمحكي عُمان" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/assistant.webp" alt="المساعد الذكي يجيب عن سؤال في اللهجة العمانية" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/lexicon.webp" alt="صفحة المعجم" width="780" height="1688" decoding="async">
