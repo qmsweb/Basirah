@@ -25,6 +25,12 @@
 <meta name="twitter:description" content="نوثق المحكي لنحفظ الموروث — منصة تعنى باللهجات العمانية.">
 <meta name="twitter:image" content="https://www.basirah.me/mahki/assets/img/og-launch.png">
 <meta name="twitter:image:alt" content="محكي عُمان — نوثق المحكي لنحفظ الموروث">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/home.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/assistant.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/lexicon.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/word.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/proverbs.webp">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/map.webp">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/ReadexPro-var.woff2">
 <link rel="preload" as="font" type="font/otf" crossorigin href="assets/fonts/ElgharibTajarib-Bold.otf">
 <style>
@@ -432,20 +438,14 @@ h1 {
   object-fit: cover;
   object-position: top center;
   opacity: 0;
-  transition: opacity .38s var(--ease);
+  transition: opacity .7s var(--ease);
+  will-change: opacity;
   user-select: none;
   -webkit-user-drag: none;
 }
-.phone-screen img.is-active {
-  opacity: 1;
-  animation: shot-in .82s var(--ease) both;
-}
-@keyframes shot-in {
-  0%, 44% { opacity: 0; }
-  100% { opacity: 1; }
-}
+.phone-screen img.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .phone-screen img, .phone-screen img.is-active { transition: none; animation: none; }
+  .phone-screen img, .phone-screen img.is-active { transition: none; }
 }
 
 /* ---------- الخاتمة والتذييل ---------- */
@@ -685,11 +685,42 @@ footer {
   if (imgs.length < 2) return;
   var current = 0;
   var timer = null;
-  function advance() {
-    imgs[current].classList.remove('is-active');
-    current = (current + 1) % imgs.length;
-    imgs[current].classList.add('is-active');
+  var FADE_MS = 720;
+
+  function decodeAll() {
+    return Promise.all(imgs.map(function (img) {
+      if (img.decode) return img.decode().catch(function () {});
+      return new Promise(function (resolve) {
+        if (img.complete) return resolve();
+        img.addEventListener('load', resolve, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }));
   }
+
+  function advance() {
+    var prev = current;
+    var next = (current + 1) % imgs.length;
+    imgs[prev].style.zIndex = 1;
+    imgs[next].style.zIndex = 2;
+    imgs[next].classList.add('is-active');
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      imgs[prev].classList.remove('is-active');
+      imgs[prev].style.zIndex = '';
+      imgs[next].style.zIndex = '';
+    }
+    imgs[next].addEventListener('transitionend', function handler(event) {
+      if (event.propertyName !== 'opacity') return;
+      imgs[next].removeEventListener('transitionend', handler);
+      finish();
+    });
+    setTimeout(finish, FADE_MS + 120);
+    current = next;
+  }
+
   function start() {
     if (timer) return;
     timer = setInterval(advance, 5000);
@@ -703,7 +734,10 @@ footer {
     if (document.hidden) stop();
     else start();
   });
-  start();
+
+  decodeAll().then(function () {
+    if (!document.hidden) start();
+  });
 })();
 </script>
 </body>
