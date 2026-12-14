@@ -385,6 +385,10 @@ h1 {
   padding: clamp(6px, 1.5vw, 16px) 0 clamp(34px, 6vw, 64px);
   text-align: center;
 }
+.phone-stage {
+  perspective: 1200px;
+  perspective-origin: 50% 35%;
+}
 .phone-frame {
   position: relative;
   width: min(300px, 76vw);
@@ -397,6 +401,38 @@ h1 {
     0 30px 60px -30px rgba(27, 29, 26, .34),
     0 10px 24px -14px rgba(163, 58, 43, .14),
     inset 0 1px 0 #fff;
+  transform-origin: 50% 92%;
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1.35s cubic-bezier(.16, 1, .3, 1),
+    box-shadow 1.2s var(--ease-out);
+  will-change: transform, opacity;
+}
+.reveal-ready .showcase:not(.is-visible) .phone-frame {
+  opacity: 0;
+  transform: translateY(58px) rotateX(15deg) rotateY(-11deg) scale(.88);
+  box-shadow:
+    0 8px 16px -14px rgba(27, 29, 26, .22),
+    0 0 0 rgba(163, 58, 43, 0),
+    inset 0 1px 0 #fff;
+}
+.phone-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 36%, rgba(255, 255, 255, .34) 50%, transparent 64%);
+  transform: translateX(-140%);
+}
+.showcase.is-visible .phone-screen::after {
+  animation: glass-sheen 1.2s var(--ease-out) .72s 1;
+}
+@keyframes glass-sheen {
+  0%   { transform: translateX(-140%); opacity: 0; }
+  18%  { opacity: 1; }
+  100% { transform: translateX(140%); opacity: 0; }
 }
 .phone-frame::after {
   content: "";
@@ -451,6 +487,8 @@ h1 {
 .phone-screen img.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .phone-screen img, .phone-screen img.is-active { transition: none; }
+  .phone-frame { transition: none; opacity: 1 !important; transform: none !important; }
+  .showcase.is-visible .phone-screen::after { animation: none; }
 }
 
 /* ---------- الخاتمة والتذييل ---------- */
@@ -574,6 +612,7 @@ footer {
 
   <section class="showcase" aria-label="لقطات من صفحات محكي عُمان على الهاتف">
     <div class="container">
+      <div class="phone-stage">
       <div class="phone-frame">
         <div class="phone-status" aria-hidden="true">
           <span class="ps-battery">
@@ -592,6 +631,7 @@ footer {
           <img src="assets/img/screens/proverbs.webp" alt="صفحة الأمثال الشعبية العمانية" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/map.webp" alt="خريطة اللهجات العمانية" width="780" height="1688" decoding="async">
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -751,6 +791,26 @@ footer {
   decodeAll().then(function () {
     if (!document.hidden) start();
   });
+})();
+</script>
+<script>
+(function () {
+  var showcase = document.querySelector('.showcase');
+  if (!showcase) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    showcase.classList.add('is-visible');
+    return;
+  }
+  document.documentElement.classList.add('reveal-ready');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      showcase.classList.add('is-visible');
+      observer.disconnect();
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+  requestAnimationFrame(function () { observer.observe(showcase); });
 })();
 </script>
 </body>
