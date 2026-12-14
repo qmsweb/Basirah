@@ -390,8 +390,9 @@ h1 {
   perspective-origin: 50% 35%;
 }
 .phone-frame {
+  --pw: min(300px, 76vw);
   position: relative;
-  width: min(300px, 76vw);
+  width: var(--pw);
   margin: 0 auto;
   padding: 11px;
   background: #fff;
@@ -488,6 +489,11 @@ h1 {
   pointer-events: none;
 }
 .phone-status {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  right: 11px;
+  z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -504,14 +510,15 @@ h1 {
   visibility: hidden;
   transition: opacity .45s var(--ease);
 }
-.phone-frame.show-seal .phone-status { opacity: 1; visibility: visible; }
+.phone-frame.show-status .phone-status { opacity: 1; visibility: visible; }
 .ps-battery { display: inline-flex; align-items: center; gap: 4px; }
 .ps-battery svg { width: 20px; height: 11px; display: block; }
 .ps-wifi { display: inline-flex; align-items: center; }
 .ps-wifi svg { width: 11px; height: 11px; display: block; }
 .phone-screen {
   position: relative;
-  aspect-ratio: 390 / 844;
+  width: 100%;
+  height: calc((var(--pw) - 24px) * 2.1641 + 26px);
   overflow: hidden;
   border-radius: 0 0 37px 37px;
   border: 1px solid rgba(27, 29, 26, .08);
@@ -521,6 +528,8 @@ h1 {
   touch-action: pan-y;
 }
 .phone-screen img.is-homescreen {
+  top: 0;
+  height: 100%;
   z-index: 4;
   object-fit: cover;
   object-position: center;
@@ -537,8 +546,8 @@ h1 {
 }
 .app-tap {
   position: absolute;
-  top: 16.4%;
-  right: 5%;
+  top: 16.8%;
+  right: 3.7%;
   width: 17.5%;
   aspect-ratio: 1;
   border-radius: 26%;
@@ -555,9 +564,10 @@ h1 {
 }
 .phone-screen img {
   position: absolute;
-  inset: 0;
+  top: 26px;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% - 26px);
   object-fit: cover;
   object-position: top center;
   opacity: 0;
@@ -891,6 +901,7 @@ footer {
     if (tap) tap.classList.add('is-tapping');
     setTimeout(function () {
       screen.classList.add('is-opening');
+      if (frame) frame.classList.add('show-status');
       slides[0].style.zIndex = 3;
       slides[0].classList.add('is-active', 'is-app-open');
       setTimeout(function () {
