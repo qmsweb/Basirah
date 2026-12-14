@@ -420,12 +420,31 @@ h1 {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .9);
   pointer-events: none;
 }
+.phone-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+  padding: 0 16px;
+  background: var(--bg);
+  border-radius: 37px 37px 0 0;
+  color: var(--ink);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ps-battery { display: inline-flex; align-items: center; gap: 4px; }
+.ps-battery svg { width: 20px; height: 11px; display: block; }
+.ps-wifi { display: inline-flex; align-items: center; }
+.ps-wifi svg { width: 15px; height: 12px; display: block; }
 .phone-screen {
   position: relative;
   aspect-ratio: 390 / 844;
   overflow: hidden;
-  border-radius: 38px;
+  border-radius: 0 0 37px 37px;
   border: 1px solid rgba(27, 29, 26, .08);
+  border-top: 0;
   background: var(--bg);
   pointer-events: none;
   touch-action: pan-y;
@@ -595,6 +614,15 @@ footer {
       <h2 class="showcase-title" id="showcase-title">لمحة من محكي عُمان</h2>
       <p class="showcase-lede">جولة سريعة في صفحات المنصة على الهاتف.</p>
       <div class="phone-frame">
+        <div class="phone-status" aria-hidden="true">
+          <span class="ps-battery">
+            <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><rect x=".9" y=".9" width="17.2" height="10.2" rx="2.6"/><rect x="2.7" y="2.7" width="11.3" height="6.6" rx="1.2" fill="currentColor" stroke="none"/><path d="M20.2 4.2v3.6"/></svg>
+            <b>87%</b>
+          </span>
+          <span class="ps-wifi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8.5a15 15 0 0 1 19 0"/><path d="M5.5 12a10.5 10.5 0 0 1 13 0"/><path d="M8.5 15.5a6 6 0 0 1 7 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </span>
+        </div>
         <div class="phone-screen" role="img" aria-label="لقطات من صفحات موقع محكي عُمان على الهاتف تتبدل تلقائيًا">
           <img class="is-active" src="assets/img/screens/home.webp" alt="الصفحة الرئيسة لمحكي عُمان" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/assistant.webp" alt="المساعد الذكي يجيب عن سؤال في اللهجة العمانية" width="780" height="1688" decoding="async">
