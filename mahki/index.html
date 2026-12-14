@@ -25,6 +25,7 @@
 <meta name="twitter:description" content="نوثق المحكي لنحفظ الموروث — منصة تعنى باللهجات العمانية.">
 <meta name="twitter:image" content="https://www.basirah.me/mahki/assets/img/og-launch.png">
 <meta name="twitter:image:alt" content="محكي عُمان — نوثق المحكي لنحفظ الموروث">
+<link rel="preload" as="image" type="image/webp" href="assets/img/screens/homescreen.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/img/screens/home.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/img/screens/assistant.webp">
 <link rel="preload" as="image" type="image/webp" href="assets/img/screens/lexicon.webp">
@@ -262,7 +263,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 }
 .kicker-label { font-size: .82rem; opacity: .85; letter-spacing: .02em; }
 .kicker-brand {
-  font-family: 'Readex Pro', system-ui, sans-serif;
+  font-family: 'Elgharib Tajarib', 'Readex Pro', sans-serif;
   font-weight: 700;
   font-size: clamp(1.5rem, 6vw, 2rem);
   line-height: 1.25;
@@ -440,22 +441,22 @@ h1 {
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-family: 'Readex Pro', system-ui, sans-serif;
+  font-family: 'Elgharib Tajarib', 'Readex Pro', sans-serif;
   font-weight: 700;
   line-height: .96;
   text-align: center;
 }
 .seal-text b { display: block; font-weight: 700; }
-.seal-text b:first-child { font-size: 14px; }
-.seal-text b:last-child { font-size: 17px; margin-top: 2px; }
+.seal-text b:first-child { font-size: 14.5px; }
+.seal-text b:last-child { font-size: 18px; margin-top: 2px; }
 @keyframes seal-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 @media (max-width: 420px) {
   .phone-seal { width: 82px; height: 82px; top: 110px; right: -28px; }
-  .seal-text b:first-child { font-size: 12.5px; }
-  .seal-text b:last-child { font-size: 15px; }
+  .seal-text b:first-child { font-size: 13px; }
+  .seal-text b:last-child { font-size: 16px; }
 }
 .phone-screen::after {
   content: "";
@@ -512,6 +513,39 @@ h1 {
   pointer-events: none;
   touch-action: pan-y;
 }
+.phone-screen img.is-homescreen {
+  z-index: 4;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity .55s var(--ease), transform .7s var(--ease-out);
+}
+.phone-screen.is-opening img.is-homescreen {
+  opacity: 0;
+  transform: scale(1.07);
+}
+.phone-screen img.is-app-open { animation: app-open .68s var(--ease-out) both; }
+@keyframes app-open {
+  0%   { opacity: 0; transform: scale(.93); }
+  100% { opacity: 1; transform: none; }
+}
+.app-tap {
+  position: absolute;
+  top: 3.9%;
+  right: 5%;
+  width: 17.5%;
+  aspect-ratio: 1;
+  border-radius: 26%;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(27, 29, 26, .25);
+}
+.app-tap.is-tapping { animation: app-tap .45s ease-out 1; }
+@keyframes app-tap {
+  0%   { opacity: 0; transform: scale(1.15); }
+  30%  { opacity: 1; transform: scale(.9); }
+  100% { opacity: 0; transform: scale(1.02); }
+}
 .phone-screen img {
   position: absolute;
   inset: 0;
@@ -531,6 +565,9 @@ h1 {
   .phone-frame { transition: none; opacity: 1 !important; transform: none !important; }
   .showcase.is-visible .phone-screen::after { animation: none; }
   .seal-shape { animation: none; }
+  .phone-screen img.is-homescreen { transition: none; }
+  .phone-screen img.is-app-open { animation: none; }
+  .app-tap.is-tapping { animation: none; }
 }
 
 /* ---------- الخاتمة والتذييل ---------- */
@@ -670,7 +707,9 @@ footer {
           </span>
         </div>
         <div class="phone-screen" role="img" aria-label="لقطات من صفحات موقع محكي عُمان على الهاتف تتبدل تلقائيًا">
-          <img class="is-active" src="assets/img/screens/home.webp" alt="الصفحة الرئيسة لمحكي عُمان" width="780" height="1688" decoding="async">
+          <span class="app-tap" aria-hidden="true"></span>
+          <img class="is-homescreen is-active" src="assets/img/screens/homescreen.webp" alt="الشاشة الرئيسية للهاتف وعليها تطبيق محكي عُمان" width="1206" height="2467" decoding="async">
+          <img src="assets/img/screens/home.webp" alt="الصفحة الرئيسة لمحكي عُمان" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/assistant.webp" alt="المساعد الذكي يجيب عن سؤال في اللهجة العمانية" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/lexicon.webp" alt="صفحة المعجم" width="780" height="1688" decoding="async">
           <img src="assets/img/screens/word.webp" alt="صفحة مفردة بنديره" width="780" height="1688" decoding="async">
@@ -780,14 +819,18 @@ footer {
 </script>
 <script>
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll('.phone-screen img'));
-  if (imgs.length < 2) return;
+  var screen = document.querySelector('.phone-screen');
+  var all = Array.prototype.slice.call(document.querySelectorAll('.phone-screen img'));
+  var home = document.querySelector('.phone-screen img.is-homescreen');
+  var slides = all.filter(function (img) { return img !== home; });
+  var tap = document.querySelector('.app-tap');
+  if (!screen || slides.length < 2) return;
   var current = 0;
   var timer = null;
   var FADE_MS = 720;
 
   function decodeAll() {
-    return Promise.all(imgs.map(function (img) {
+    return Promise.all(all.map(function (img) {
       if (img.decode) return img.decode().catch(function () {});
       return new Promise(function (resolve) {
         if (img.complete) return resolve();
@@ -799,21 +842,21 @@ footer {
 
   function advance() {
     var prev = current;
-    var next = (current + 1) % imgs.length;
-    imgs[prev].style.zIndex = 1;
-    imgs[next].style.zIndex = 2;
-    imgs[next].classList.add('is-active');
+    var next = (current + 1) % slides.length;
+    slides[prev].style.zIndex = 1;
+    slides[next].style.zIndex = 2;
+    slides[next].classList.add('is-active');
     var done = false;
     function finish() {
       if (done) return;
       done = true;
-      imgs[prev].classList.remove('is-active');
-      imgs[prev].style.zIndex = '';
-      imgs[next].style.zIndex = '';
+      slides[prev].classList.remove('is-active');
+      slides[prev].style.zIndex = '';
+      slides[next].style.zIndex = '';
     }
-    imgs[next].addEventListener('transitionend', function handler(event) {
+    slides[next].addEventListener('transitionend', function handler(event) {
       if (event.propertyName !== 'opacity') return;
-      imgs[next].removeEventListener('transitionend', handler);
+      slides[next].removeEventListener('transitionend', handler);
       finish();
     });
     setTimeout(finish, FADE_MS + 120);
@@ -831,11 +874,33 @@ footer {
   }
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) stop();
-    else start();
+    else if (!home || !home.classList.contains('is-homescreen')) start();
   });
 
+  function openApp() {
+    if (tap) tap.classList.add('is-tapping');
+    setTimeout(function () {
+      screen.classList.add('is-opening');
+      slides[0].style.zIndex = 3;
+      slides[0].classList.add('is-active', 'is-app-open');
+      setTimeout(function () {
+        if (tap) tap.classList.remove('is-tapping');
+        if (home) {
+          home.classList.remove('is-active', 'is-homescreen');
+          home.style.display = 'none';
+        }
+        screen.classList.remove('is-opening');
+        slides[0].classList.remove('is-app-open');
+        slides[0].style.zIndex = '';
+        current = 0;
+        if (!document.hidden) start();
+      }, 680);
+    }, 340);
+  }
+
   decodeAll().then(function () {
-    if (!document.hidden) start();
+    if (home) setTimeout(openApp, 2000);
+    else if (!document.hidden) start();
   });
 })();
 </script>
