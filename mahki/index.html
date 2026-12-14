@@ -113,14 +113,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- الترويسة ---------- */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  position: relative;
   height: var(--header-h);
-  background: rgba(247, 246, 242, .72);
-  backdrop-filter: saturate(1.7) blur(20px);
-  -webkit-backdrop-filter: saturate(1.7) blur(20px);
-  border-bottom: 1px solid var(--line-soft);
+  background: transparent;
 }
 .header-inner {
   max-width: var(--maxw);
