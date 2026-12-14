@@ -113,10 +113,14 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- الترويسة ---------- */
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   height: var(--header-h);
   background: transparent;
+  pointer-events: none;
 }
+.site-header .brand { pointer-events: auto; }
 .header-inner {
   max-width: var(--maxw);
   height: 100%;
