@@ -978,6 +978,12 @@ footer {
   var nameParam = (params.get('name') || '').trim();
   var id = (params.get('id') || '').trim();
 
+  // دعم الرابط المختصر /mahki/invite/<code>
+  if (!id) {
+    var m = location.pathname.match(/\/mahki\/invite\/([A-Za-z0-9_-]+)\/?$/);
+    if (m) id = m[1];
+  }
+
   function setName(name) {
     if (name) nameEl.textContent = name;
   }
@@ -985,11 +991,17 @@ footer {
   if (nameParam) {
     setName(nameParam);
   } else if (id) {
-    fetch('../../guests.json')
-      .then(function (r) { return r.json(); })
+    fetch('./guests.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        var guest = (data.guests || []).find(function (g) { return g.id === id; });
-        setName(guest ? guest.name : '');
+        if (!data) return;
+        var entry = null;
+        if (Array.isArray(data.guests)) {
+          entry = data.guests.find(function (g) { return g.id === id; });
+        } else if (data.guests && typeof data.guests === 'object') {
+          entry = data.guests[id];
+        }
+        if (entry) setName(typeof entry === 'string' ? entry : entry.name);
       })
       .catch(function () {});
   }
