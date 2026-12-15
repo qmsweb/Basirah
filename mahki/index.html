@@ -391,7 +391,7 @@ h1 {
   position: relative;
   width: var(--pw);
   margin: 0 auto;
-  padding: 0;
+  padding: 11px;
   background: #fff;
   border: 1px solid #e9e6de;
   border-radius: 48px;
@@ -498,9 +498,9 @@ h1 {
 }
 .phone-status {
   position: absolute;
-  top: 11px;
-  left: 11px;
-  right: 11px;
+  top: 12px;
+  left: 12px;
+  right: 12px;
   z-index: 7;
   display: flex;
   align-items: center;
@@ -527,10 +527,11 @@ h1 {
 .phone-screen {
   position: relative;
   width: 100%;
-  height: calc((var(--pw) - 24px) * 2.1641);
+  margin: 0;
+  height: calc((var(--pw) - 24px) * 2.050613);
   overflow: hidden;
   transition: height .55s var(--ease);
-  border-radius: 47px;
+  border-radius: 37px;
   background: var(--bg);
   pointer-events: none;
   touch-action: pan-y;
@@ -576,7 +577,7 @@ h1 {
   left: 0;
   width: 100%;
   height: calc(100% - 26px);
-  object-fit: cover;
+  object-fit: contain;
   object-position: top center;
   opacity: 0;
   transition: opacity .7s var(--ease);
