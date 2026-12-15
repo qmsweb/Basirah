@@ -295,7 +295,7 @@ h1 {
   position: relative;
   max-width: 640px;
   margin: 0 auto;
-  padding: clamp(40px, 6vw, 58px) clamp(20px, 5vw, 48px) clamp(24px, 4vw, 36px);
+  padding: clamp(40px, 6vw, 58px) clamp(20px, 5vw, 48px) calc(clamp(24px, 4vw, 36px) + 100px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -572,18 +572,22 @@ h1 {
 }
 
 /* ---------- الظرف ---------- */
+.invite-stage { padding: clamp(16px, 3vw, 28px) 0 clamp(30px, 5vw, 54px); }
+.mail {
+  --cardw: min(640px, calc(100vw - 40px));
+  --envh: calc(var(--cardw) * .625);
+  position: relative;
+  width: var(--cardw);
+  margin: 0 auto;
+}
 .envelope-stage {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: clamp(10px, 2vw, 20px) 0 clamp(30px, 5vw, 52px);
+  gap: 14px;
   animation: rise .65s var(--ease-out) .16s backwards;
-  transition: opacity .45s var(--ease), transform .45s var(--ease-out);
-}
-.envelope-stage.is-done {
-  opacity: 0;
-  transform: translateY(-10px) scale(.96);
 }
 .env-btn {
   -webkit-appearance: none;
@@ -594,58 +598,51 @@ h1 {
   font: inherit;
   color: inherit;
   display: block;
-  width: min(360px, 86vw);
-  aspect-ratio: 360 / 248;
+  width: 100%;
+  aspect-ratio: 16 / 10;
   position: relative;
-  perspective: 1100px;
+  perspective: 1400px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.env-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 12px; }
-.env {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transition: transform .6s var(--ease-out);
-}
-.env-btn:hover .env, .env-btn:focus-visible .env { transform: translateY(-6px); }
+.env-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 14px; }
+.env { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .6s var(--ease-out); }
+.envelope-stage:not(.is-open) .env-btn:hover .env { transform: translateY(-6px); }
 .env-back {
   position: absolute;
   inset: 0;
   background: linear-gradient(180deg, #ece3d4, #e2d7c5);
   border: 1px solid #d9ccb8;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow:
-    0 30px 55px -28px rgba(27, 29, 26, .42),
-    0 12px 24px -14px rgba(163, 58, 43, .20),
+    0 34px 60px -30px rgba(27, 29, 26, .42),
+    0 14px 28px -16px rgba(163, 58, 43, .20),
     inset 0 1px 0 rgba(255, 255, 255, .8);
 }
 .env-letter {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 7%;
-  bottom: 8%;
+  left: 5%;
+  right: 5%;
+  top: 6%;
+  bottom: 7%;
   z-index: 2;
-  padding: 14px 14px 12px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   text-align: center;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   box-shadow: 0 -8px 20px -12px rgba(27, 29, 26, .30), inset 0 1px 0 #fff;
-  transition: transform 1s cubic-bezier(.16, 1, .3, 1) .3s;
-  will-change: transform;
 }
-.env-letter img.env-mark { width: 30px; height: 30px; border-radius: 6px; display: block; }
-.env-letter img.env-word { height: 15px; width: auto; display: block; }
+.env-letter img.env-mark { width: 38px; height: 38px; border-radius: 7px; display: block; }
+.env-letter img.env-word { height: 18px; width: auto; display: block; }
 .env-letter .env-title {
   margin: 2px 0 0;
-  font-size: .78rem;
+  font-size: clamp(.74rem, 2vw, .92rem);
   font-weight: 500;
   color: var(--accent);
   line-height: 1.5;
@@ -654,7 +651,7 @@ h1 {
   position: absolute;
   inset: 0;
   z-index: 3;
-  border-radius: 10px;
+  border-radius: 12px;
   background:
     linear-gradient(to bottom right, transparent 49.55%, rgba(120, 90, 60, .13) 50%, transparent 50.45%),
     linear-gradient(to bottom left, transparent 49.55%, rgba(120, 90, 60, .13) 50%, transparent 50.45%),
@@ -672,15 +669,15 @@ h1 {
   transform-style: preserve-3d;
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   background: linear-gradient(180deg, #f6efe3, #e8ddcb);
-  transition: transform .75s cubic-bezier(.5, 0, .2, 1), z-index 0s .38s;
+  transition: transform .8s cubic-bezier(.5, 0, .2, 1), z-index 0s .4s;
   will-change: transform;
 }
 .env-seal {
   position: absolute;
   top: 54%;
   left: 50%;
-  width: 76px;
-  height: 76px;
+  width: 17%;
+  aspect-ratio: 1;
   z-index: 5;
   color: var(--accent);
   transform: translate(-50%, -50%);
@@ -690,10 +687,10 @@ h1 {
   filter: drop-shadow(0 6px 10px rgba(120, 40, 28, .28));
 }
 .env-seal .seal-shape { animation: seal-spin 18s linear infinite; }
-.env-seal .seal-text b { font-size: 17px; }
+.env-seal .seal-text b { font-size: clamp(11px, 2.9vw, 19px); }
 .env-hint {
   margin: 0;
-  font-size: .8rem;
+  font-size: .82rem;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
@@ -716,17 +713,57 @@ h1 {
 }
 .envelope-stage.is-open .env-flap { transform: rotateX(180deg); z-index: 1; }
 .envelope-stage.is-open .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(.55) rotate(30deg); }
-.envelope-stage.is-open .env-letter { transform: translateY(-54%) scale(1.03); }
-.envelope-stage.is-open .env-hint { opacity: 0; }
-.invite-card-wrap { padding-top: 34px; scroll-margin-top: 84px; }
+.envelope-stage.is-open .env-hint { display: none; }
+.envelope-stage.is-open .env-btn { cursor: default; }
+
+/* البطاقة تصعد من داخل الظرف وتبقى معه */
+.invite-card-wrap {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  margin: 0 auto calc(var(--envh) * -.52);
+  padding-top: 34px;
+  scroll-margin-top: 84px;
+}
 .invite-card-wrap[hidden] { display: none; }
+.invite-card-wrap.is-revealing .invite-card {
+  animation: letter-out 1s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes letter-out {
+  from { opacity: 0; transform: translateY(calc(var(--envh) * .5)) scale(.9); }
+  to   { opacity: 1; transform: none; }
+}
+.invite-card-wrap.is-revealing .invite-seal { animation: seal-in .7s var(--ease-out) .55s both; }
+@keyframes seal-in {
+  from { opacity: 0; transform: translateX(-50%) scale(.4) rotate(-30deg); }
+  to   { opacity: 1; transform: translateX(-50%) scale(1) rotate(0); }
+}
+/* جيب الظرف فوق أسفل الرسالة — تظهر كأنها داخل الظرف */
+.env-tuck {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--envh);
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+  border-radius: 12px;
+  background:
+    linear-gradient(to bottom right, transparent 49.55%, rgba(120, 90, 60, .16) 50%, transparent 50.45%),
+    linear-gradient(to bottom left, transparent 49.55%, rgba(120, 90, 60, .16) 50%, transparent 50.45%),
+    linear-gradient(180deg, #faf5ec, #eee4d4);
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -5px 8px rgba(27, 29, 26, .10));
+}
+.mail.is-open .env-tuck { opacity: 1; }
+
 @media (max-width: 700px) {
-  .env-seal { width: 62px; height: 62px; }
-  .env-seal .seal-text b { font-size: 14px; }
+  .invite-card-wrap { width: 92%; padding-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .envelope-stage, .envelope-stage * { transition: none !important; animation: none !important; }
-  .invite-card-wrap { padding-top: 34px; scroll-margin-top: 84px; }
+  .envelope-stage, .envelope-stage *, .env-tuck { transition: none !important; animation: none !important; }
 }
 
 /* ---------- التذييل ---------- */
@@ -791,26 +828,7 @@ footer {
 
   <section class="invite-stage" aria-label="بطاقة الدعوة">
     <div class="container">
-      <div class="envelope-stage" id="envelope-stage">
-        <button class="env-btn" id="env-btn" type="button" aria-label="افتح الدعوة">
-          <span class="env" aria-hidden="true">
-            <span class="env-back"></span>
-            <span class="env-letter">
-              <img class="env-mark" src="../assets/img/brand-mark.png" alt="" width="30" height="30">
-              <img class="env-word" src="../assets/img/mahki-wordmark.png" alt="" width="1832" height="396">
-              <span class="env-title">إطلاق موقع محكي عُمان</span>
-            </span>
-            <span class="env-front"></span>
-            <span class="env-flap"></span>
-            <span class="env-seal">
-              <svg class="seal-shape" viewBox="-120 -120 240 240" aria-hidden="true"><polygon points="0.0 -108.0 12.0 -91.2 28.0 -104.3 35.2 -85.0 54.0 -93.5 56.0 -73.0 76.4 -76.4 73.0 -56.0 93.5 -54.0 85.0 -35.2 104.3 -28.0 91.2 -12.0 108.0 0.0 91.2 12.0 104.3 28.0 85.0 35.2 93.5 54.0 73.0 56.0 76.4 76.4 56.0 73.0 54.0 93.5 35.2 85.0 28.0 104.3 12.0 91.2 0.0 108.0 -12.0 91.2 -28.0 104.3 -35.2 85.0 -54.0 93.5 -56.0 73.0 -76.4 76.4 -73.0 56.0 -93.5 54.0 -85.0 35.2 -104.3 28.0 -91.2 12.0 -108.0 0.0 -91.2 -12.0 -104.3 -28.0 -85.0 -35.2 -93.5 -54.0 -73.0 -56.0 -76.4 -76.4 -56.0 -73.0 -54.0 -93.5 -35.2 -85.0 -28.0 -104.3 -12.0 -91.2" fill="currentColor"/></svg>
-              <span class="seal-text"><b>دعوة</b></span>
-            </span>
-          </span>
-        </button>
-        <p class="env-hint">اضغط على الظرف لفتح الدعوة</p>
-      </div>
-
+      <div class="mail" id="mail">
       <div class="invite-card-wrap" id="invite-card-wrap" hidden>
       <div class="invite-card">
         <div class="invite-seal" aria-hidden="true">
@@ -862,6 +880,29 @@ footer {
         </div>
         <span class="share-note" id="share-note" role="status" aria-live="polite"></span>
       </div>
+      </div>
+
+      <div class="envelope-stage" id="envelope-stage">
+        <button class="env-btn" id="env-btn" type="button" aria-label="افتح الدعوة">
+          <span class="env" aria-hidden="true">
+            <span class="env-back"></span>
+            <span class="env-letter">
+              <img class="env-mark" src="../assets/img/brand-mark.png" alt="" width="30" height="30">
+              <img class="env-word" src="../assets/img/mahki-wordmark.png" alt="" width="1832" height="396">
+              <span class="env-title">إطلاق موقع محكي عُمان</span>
+            </span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal">
+              <svg class="seal-shape" viewBox="-120 -120 240 240" aria-hidden="true"><polygon points="0.0 -108.0 12.0 -91.2 28.0 -104.3 35.2 -85.0 54.0 -93.5 56.0 -73.0 76.4 -76.4 73.0 -56.0 93.5 -54.0 85.0 -35.2 104.3 -28.0 91.2 -12.0 108.0 0.0 91.2 12.0 104.3 28.0 85.0 35.2 93.5 54.0 73.0 56.0 76.4 76.4 56.0 73.0 54.0 93.5 35.2 85.0 28.0 104.3 12.0 91.2 0.0 108.0 -12.0 91.2 -28.0 104.3 -35.2 85.0 -54.0 93.5 -56.0 73.0 -76.4 76.4 -73.0 56.0 -93.5 54.0 -85.0 35.2 -104.3 28.0 -91.2 12.0 -108.0 0.0 -91.2 -12.0 -104.3 -28.0 -85.0 -35.2 -93.5 -54.0 -73.0 -56.0 -76.4 -76.4 -56.0 -73.0 -54.0 -93.5 -35.2 -85.0 -28.0 -104.3 -12.0 -91.2" fill="currentColor"/></svg>
+              <span class="seal-text"><b>دعوة</b></span>
+            </span>
+          </span>
+        </button>
+        <p class="env-hint">اضغط على الظرف لفتح الدعوة</p>
+      </div>
+
+      <span class="env-tuck" aria-hidden="true"></span>
       </div>
     </div>
   </section>
@@ -964,27 +1005,32 @@ footer {
 </script>
 <script>
 (function () {
+  var mail = document.getElementById('mail');
   var stage = document.getElementById('envelope-stage');
   var btn = document.getElementById('env-btn');
   var wrap = document.getElementById('invite-card-wrap');
-  if (!stage || !btn || !wrap) return;
+  if (!mail || !stage || !btn || !wrap) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var opening = false;
 
   function showCard() {
-    stage.classList.add('is-done');
     wrap.hidden = false;
-    try { wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
-    setTimeout(function () { if (stage.parentNode) stage.parentNode.removeChild(stage); }, 500);
+    mail.classList.add('is-open');
+    void wrap.offsetWidth; // إعادة تشغيل الحركة
+    wrap.classList.add('is-revealing');
+    setTimeout(function () {
+      try { wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+    }, reduce ? 0 : 220);
   }
 
   function open() {
     if (opening) return;
     opening = true;
     btn.setAttribute('aria-expanded', 'true');
-    if (reduce) { showCard(); return; }
+    btn.disabled = true;
     stage.classList.add('is-open');
-    setTimeout(showCard, 1450);
+    if (reduce) { showCard(); return; }
+    setTimeout(showCard, 560);
   }
 
   btn.setAttribute('aria-expanded', 'false');
