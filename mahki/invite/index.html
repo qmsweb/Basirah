@@ -295,7 +295,7 @@ h1 {
   position: relative;
   max-width: 640px;
   margin: 0 auto;
-  padding: clamp(26px, 5vw, 44px) clamp(20px, 5vw, 48px) clamp(24px, 4vw, 36px);
+  padding: clamp(40px, 6vw, 58px) clamp(20px, 5vw, 48px) clamp(24px, 4vw, 36px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -326,8 +326,9 @@ h1 {
 
 .invite-seal {
   position: absolute;
-  top: -42px;
-  left: -34px;
+  top: -46px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 92px;
   height: 92px;
   z-index: 3;
@@ -355,16 +356,14 @@ h1 {
   text-align: center;
 }
 .seal-text b { display: block; font-weight: 700; }
-.seal-text b:first-child { font-size: 14px; }
-.seal-text b:last-child { font-size: 17.5px; margin-top: 2px; }
+.seal-text b { font-size: 21px; letter-spacing: .01em; }
 @keyframes seal-spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }
 }
 @media (max-width: 700px) {
-  .invite-seal { width: 74px; height: 74px; top: -30px; left: -14px; }
-  .seal-text b:first-child { font-size: 11.5px; }
-  .seal-text b:last-child { font-size: 14px; }
+  .invite-seal { width: 74px; height: 74px; top: -37px; }
+  .seal-text b { font-size: 17px; }
 }
 
 .invite-overline {
@@ -635,11 +634,10 @@ footer {
       <div class="invite-card">
         <div class="invite-seal" aria-hidden="true">
           <svg class="seal-shape" viewBox="-120 -120 240 240" aria-hidden="true"><polygon points="0.0 -108.0 12.0 -91.2 28.0 -104.3 35.2 -85.0 54.0 -93.5 56.0 -73.0 76.4 -76.4 73.0 -56.0 93.5 -54.0 85.0 -35.2 104.3 -28.0 91.2 -12.0 108.0 0.0 91.2 12.0 104.3 28.0 85.0 35.2 93.5 54.0 73.0 56.0 76.4 76.4 56.0 73.0 54.0 93.5 35.2 85.0 28.0 104.3 12.0 91.2 0.0 108.0 -12.0 91.2 -28.0 104.3 -35.2 85.0 -54.0 93.5 -56.0 73.0 -76.4 76.4 -73.0 56.0 -93.5 54.0 -85.0 35.2 -104.3 28.0 -91.2 12.0 -108.0 0.0 -91.2 -12.0 -104.3 -28.0 -85.0 -35.2 -93.5 -54.0 -73.0 -56.0 -76.4 -76.4 -56.0 -73.0 -54.0 -93.5 -35.2 -85.0 -28.0 -104.3 -12.0 -91.2" fill="currentColor"/></svg>
-          <span class="seal-text"><b>نوثّق</b><b>لنحكي</b></span>
+          <span class="seal-text"><b>دعوة</b></span>
         </div>
 
-        <p class="invite-overline">دعوة خاصة</p>
-        <p class="invite-to" id="invite-to"><small>إلى</small><span id="guest-name">ضيفنا الكريم</span></p>
+        <p class="invite-to" id="invite-to"><span id="guest-name">ضيفنا الكريم</span></p>
 
         <p class="invite-body">
           يسرّنا أن نتشرّف بدعوتكم لتشهدوا <strong>إطلاق منصة محكي عُمان</strong>،
