@@ -295,7 +295,7 @@ h1 {
   position: relative;
   max-width: 640px;
   margin: 0 auto;
-  padding: clamp(40px, 6vw, 58px) clamp(20px, 5vw, 48px) calc(clamp(24px, 4vw, 36px) + 100px);
+  padding: clamp(40px, 6vw, 58px) clamp(20px, 5vw, 48px) calc(clamp(24px, 4vw, 36px) + 150px);
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -739,6 +739,19 @@ h1 {
   from { opacity: 0; transform: translateX(-50%) scale(.4) rotate(-30deg); }
   to   { opacity: 1; transform: translateX(-50%) scale(1) rotate(0); }
 }
+.letter-stamp {
+  display: block;
+  width: 108px;
+  height: auto;
+  margin: 28px auto 0;
+  transform: rotate(-15deg);
+  opacity: .93;
+  filter: drop-shadow(0 4px 8px rgba(120, 40, 28, .18));
+  pointer-events: none;
+  user-select: none;
+}
+@media (max-width: 700px) { .letter-stamp { width: 92px; margin-top: 24px; } }
+
 /* جيب الظرف فوق أسفل الرسالة — تظهر كأنها داخل الظرف */
 .env-tuck {
   position: absolute;
@@ -880,6 +893,7 @@ footer {
           <a class="ghost" href="../">صفحة الإطلاق</a>
         </div>
         <span class="share-note" id="share-note" role="status" aria-live="polite"></span>
+        <img class="letter-stamp" src="../assets/img/mahki-stamp.png" alt="ختم محكي عُمان" width="640" height="640" decoding="async">
       </div>
       </div>
 
