@@ -421,7 +421,7 @@ h1 {
 
 .invite-facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin: 18px 0 0;
   padding: 0;
@@ -448,6 +448,8 @@ h1 {
   line-height: 1.55;
   text-wrap: balance;
 }
+.invite-facts li.fact-wide { grid-column: 1 / -1; }
+.invite-facts li.fact-wide .fact-v { font-weight: 500; font-size: .88rem; }
 .invite-facts li:first-child { background: var(--accent); border-color: var(--accent); }
 .invite-facts li:first-child .fact-k { color: rgba(255, 255, 255, .82); }
 .invite-facts li:first-child .fact-v { color: #fff; }
@@ -620,7 +622,7 @@ footer {
 
     <div class="container">
       <div class="hero-inner">
-        <p class="hero-kicker"><span class="kicker-label">دعوة كريمة</span><span class="kicker-brand">محكي عُمان</span></p>
+        <p class="hero-kicker"><span class="kicker-label">إطلاق</span><span class="kicker-brand">محكي عُمان</span></p>
         <h1 id="hero-title">يسعدنا دعوتكم لحضور إطلاق محكي عُمان</h1>
         <p class="lede">
           منصة تعنى باللهجات العمانية: معجم مفرداتها وأصولها ومناطقها، وأمثالها الشعبية.
@@ -658,9 +660,9 @@ footer {
             <span class="fact-k">الوقت</span>
             <span class="fact-v">9:00 صباحًا</span>
           </li>
-          <li>
+          <li class="fact-wide">
             <span class="fact-k">المكان</span>
-            <span class="fact-v">يُعلَن لاحقًا</span>
+            <span class="fact-v">القاعة متعددة الأغراض – الطابق الثاني – مبنى الخدمات بجامعة الشرقية</span>
           </li>
         </ul>
 
