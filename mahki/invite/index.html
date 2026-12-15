@@ -571,6 +571,164 @@ h1 {
   color: var(--accent);
 }
 
+/* ---------- الظرف ---------- */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(10px, 2vw, 20px) 0 clamp(30px, 5vw, 52px);
+  animation: rise .65s var(--ease-out) .16s backwards;
+  transition: opacity .45s var(--ease), transform .45s var(--ease-out);
+}
+.envelope-stage.is-done {
+  opacity: 0;
+  transform: translateY(-10px) scale(.96);
+}
+.env-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  display: block;
+  width: min(360px, 86vw);
+  aspect-ratio: 360 / 248;
+  position: relative;
+  perspective: 1100px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.env-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 10px; border-radius: 12px; }
+.env {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .6s var(--ease-out);
+}
+.env-btn:hover .env, .env-btn:focus-visible .env { transform: translateY(-6px); }
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ece3d4, #e2d7c5);
+  border: 1px solid #d9ccb8;
+  border-radius: 10px;
+  box-shadow:
+    0 30px 55px -28px rgba(27, 29, 26, .42),
+    0 12px 24px -14px rgba(163, 58, 43, .20),
+    inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+.env-letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 7%;
+  bottom: 8%;
+  z-index: 2;
+  padding: 14px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  box-shadow: 0 -8px 20px -12px rgba(27, 29, 26, .30), inset 0 1px 0 #fff;
+  transition: transform 1s cubic-bezier(.16, 1, .3, 1) .3s;
+  will-change: transform;
+}
+.env-letter img.env-mark { width: 30px; height: 30px; border-radius: 6px; display: block; }
+.env-letter img.env-word { height: 15px; width: auto; display: block; }
+.env-letter .env-title {
+  margin: 2px 0 0;
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.5;
+}
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  background:
+    linear-gradient(to bottom right, transparent 49.55%, rgba(120, 90, 60, .13) 50%, transparent 50.45%),
+    linear-gradient(to bottom left, transparent 49.55%, rgba(120, 90, 60, .13) 50%, transparent 50.45%),
+    linear-gradient(180deg, #faf5ec, #eee4d4);
+  clip-path: polygon(0 0, 50% 43%, 100% 0, 100% 100%, 0 100%);
+}
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 54%;
+  z-index: 4;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: linear-gradient(180deg, #f6efe3, #e8ddcb);
+  transition: transform .75s cubic-bezier(.5, 0, .2, 1), z-index 0s .38s;
+  will-change: transform;
+}
+.env-seal {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  width: 76px;
+  height: 76px;
+  z-index: 5;
+  color: var(--accent);
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  transition: opacity .35s var(--ease), transform .5s var(--ease-out);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(120, 40, 28, .28));
+}
+.env-seal .seal-shape { animation: seal-spin 18s linear infinite; }
+.env-seal .seal-text b { font-size: 17px; }
+.env-hint {
+  margin: 0;
+  font-size: .8rem;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity .3s var(--ease);
+}
+.env-hint::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(163, 58, 43, .45);
+  animation: hint-pulse 1.8s ease-out infinite;
+}
+@keyframes hint-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(163, 58, 43, .45); }
+  70%  { box-shadow: 0 0 0 9px rgba(163, 58, 43, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(163, 58, 43, 0); }
+}
+.envelope-stage.is-open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.envelope-stage.is-open .env-seal { opacity: 0; transform: translate(-50%, -50%) scale(.55) rotate(30deg); }
+.envelope-stage.is-open .env-letter { transform: translateY(-54%) scale(1.03); }
+.envelope-stage.is-open .env-hint { opacity: 0; }
+.invite-card-wrap { padding-top: 34px; scroll-margin-top: 84px; }
+.invite-card-wrap[hidden] { display: none; }
+@media (max-width: 700px) {
+  .env-seal { width: 62px; height: 62px; }
+  .env-seal .seal-text b { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope-stage, .envelope-stage * { transition: none !important; animation: none !important; }
+  .invite-card-wrap { padding-top: 34px; scroll-margin-top: 84px; }
+}
+
 /* ---------- التذييل ---------- */
 footer {
   border-top: 1px solid var(--line);
@@ -633,6 +791,27 @@ footer {
 
   <section class="invite-stage" aria-label="بطاقة الدعوة">
     <div class="container">
+      <div class="envelope-stage" id="envelope-stage">
+        <button class="env-btn" id="env-btn" type="button" aria-label="افتح الدعوة">
+          <span class="env" aria-hidden="true">
+            <span class="env-back"></span>
+            <span class="env-letter">
+              <img class="env-mark" src="../assets/img/brand-mark.png" alt="" width="30" height="30">
+              <img class="env-word" src="../assets/img/mahki-wordmark.png" alt="" width="1832" height="396">
+              <span class="env-title">إطلاق موقع محكي عُمان</span>
+            </span>
+            <span class="env-front"></span>
+            <span class="env-flap"></span>
+            <span class="env-seal">
+              <svg class="seal-shape" viewBox="-120 -120 240 240" aria-hidden="true"><polygon points="0.0 -108.0 12.0 -91.2 28.0 -104.3 35.2 -85.0 54.0 -93.5 56.0 -73.0 76.4 -76.4 73.0 -56.0 93.5 -54.0 85.0 -35.2 104.3 -28.0 91.2 -12.0 108.0 0.0 91.2 12.0 104.3 28.0 85.0 35.2 93.5 54.0 73.0 56.0 76.4 76.4 56.0 73.0 54.0 93.5 35.2 85.0 28.0 104.3 12.0 91.2 0.0 108.0 -12.0 91.2 -28.0 104.3 -35.2 85.0 -54.0 93.5 -56.0 73.0 -76.4 76.4 -73.0 56.0 -93.5 54.0 -85.0 35.2 -104.3 28.0 -91.2 12.0 -108.0 0.0 -91.2 -12.0 -104.3 -28.0 -85.0 -35.2 -93.5 -54.0 -73.0 -56.0 -76.4 -76.4 -56.0 -73.0 -54.0 -93.5 -35.2 -85.0 -28.0 -104.3 -12.0 -91.2" fill="currentColor"/></svg>
+              <span class="seal-text"><b>دعوة</b></span>
+            </span>
+          </span>
+        </button>
+        <p class="env-hint">اضغط على الظرف لفتح الدعوة</p>
+      </div>
+
+      <div class="invite-card-wrap" id="invite-card-wrap" hidden>
       <div class="invite-card">
         <div class="invite-seal" aria-hidden="true">
           <svg class="seal-shape" viewBox="-120 -120 240 240" aria-hidden="true"><polygon points="0.0 -108.0 12.0 -91.2 28.0 -104.3 35.2 -85.0 54.0 -93.5 56.0 -73.0 76.4 -76.4 73.0 -56.0 93.5 -54.0 85.0 -35.2 104.3 -28.0 91.2 -12.0 108.0 0.0 91.2 12.0 104.3 28.0 85.0 35.2 93.5 54.0 73.0 56.0 76.4 76.4 56.0 73.0 54.0 93.5 35.2 85.0 28.0 104.3 12.0 91.2 0.0 108.0 -12.0 91.2 -28.0 104.3 -35.2 85.0 -54.0 93.5 -56.0 73.0 -76.4 76.4 -73.0 56.0 -93.5 54.0 -85.0 35.2 -104.3 28.0 -91.2 12.0 -108.0 0.0 -91.2 -12.0 -104.3 -28.0 -85.0 -35.2 -93.5 -54.0 -73.0 -56.0 -76.4 -76.4 -56.0 -73.0 -54.0 -93.5 -35.2 -85.0 -28.0 -104.3 -12.0 -91.2" fill="currentColor"/></svg>
@@ -682,6 +861,7 @@ footer {
           <a class="ghost" href="../">صفحة الإطلاق</a>
         </div>
         <span class="share-note" id="share-note" role="status" aria-live="polite"></span>
+      </div>
       </div>
     </div>
   </section>
@@ -780,6 +960,36 @@ footer {
       })
       .catch(function () {});
   }
+})();
+</script>
+<script>
+(function () {
+  var stage = document.getElementById('envelope-stage');
+  var btn = document.getElementById('env-btn');
+  var wrap = document.getElementById('invite-card-wrap');
+  if (!stage || !btn || !wrap) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var opening = false;
+
+  function showCard() {
+    stage.classList.add('is-done');
+    wrap.hidden = false;
+    try { wrap.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+    setTimeout(function () { if (stage.parentNode) stage.parentNode.removeChild(stage); }, 500);
+  }
+
+  function open() {
+    if (opening) return;
+    opening = true;
+    btn.setAttribute('aria-expanded', 'true');
+    if (reduce) { showCard(); return; }
+    stage.classList.add('is-open');
+    setTimeout(showCard, 1450);
+  }
+
+  btn.setAttribute('aria-expanded', 'false');
+  btn.addEventListener('click', open);
+  if (location.hash === '#open') open();
 })();
 </script>
 </body>
