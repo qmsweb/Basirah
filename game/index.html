@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>من صاحبة الموقف</title>
+<meta name="claude:search" content="لعبة تفاعلية بالعربية للمعلمات بعنوان من صاحبة الموقف. تعرض عشرة مواقف مدرسية طريفة، وتختار كل معلمة التصرف الذي يشبهها، ثم تكشف الشاشة النتائج بأشرطة متحركة وقصاصات احتفال وسحب اسم. الشكل بنفسجي داكن مع ألوان مرحة وحركة، بخط تجوال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one centered stage, full-screen scenes swap with a slide-and-pop motion; bold color lives in the option cards. */
+:root{
+  --bg:#1c1545; --bg2:#2b2166; --card:#352a7a; --ink:#fff8ec; --mute:#b9b0e6;
+  --coral:#ff6b5b; --gold:#ffc94d; --mint:#3ddbb0; --sky:#6ec1ff;
+  --font:'Tajawal',system-ui,'Segoe UI',Tahoma,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:var(--font);background:radial-gradient(1200px 700px at 80% -10%,var(--bg2),var(--bg));color:var(--ink);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- floating background -->
+<style>
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.bg span{position:absolute;bottom:-60px;font-size:34px;opacity:.16;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(40deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+<div class="bg" id="bg" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<style>
+#app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;max-width:980px;margin:0 auto;padding:18px 16px 28px}
+.scene{flex:1;display:none;flex-direction:column;gap:18px;animation:sceneIn .6s cubic-bezier(.2,.9,.3,1.2) both}
+.scene.on{display:flex}
+@keyframes sceneIn{from{opacity:0;transform:translateX(-60px) scale(.96)}to{opacity:1;transform:none}}
+.btn{border:0;border-radius:999px;padding:14px 30px;font-weight:800;font-size:19px;background:var(--coral);color:#fff;box-shadow:0 8px 0 #c24336;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 #c24336}
+.btn.gold{background:var(--gold);color:#3a2a00;box-shadow:0 8px 0 #c99a1d}
+.btn.gold:active{box-shadow:0 2px 0 #c99a1d}
+.btn.ghost{background:transparent;border:2px solid var(--mute);box-shadow:none;color:var(--mute);font-size:16px;padding:10px 20px}
+.btn[hidden]{display:none}
+</style>
+<main id="app">
+
+<!-- INTRO -->
+<style>
+#intro{align-items:center;justify-content:center;text-align:center;padding-top:10px}
+.big{font-size:clamp(46px,11vw,96px);font-weight:900;line-height:1.1;display:flex;flex-wrap:wrap;gap:.18em;justify-content:center}
+.big .w{display:inline-block;animation:pop .8s cubic-bezier(.2,1.6,.4,1) both}
+.big .w:nth-child(1){animation-delay:.1s;color:var(--gold)}
+.big .w:nth-child(2){animation-delay:.3s}
+.big .w:nth-child(3){animation-delay:.5s;color:var(--coral)}
+@keyframes pop{from{opacity:0;transform:translateY(60px) rotate(-8deg) scale(.5)}to{opacity:1;transform:none}}
+.lead{font-size:clamp(18px,3.4vw,24px);color:var(--mute);max-width:620px;line-height:1.7;animation:pop .8s .7s both}
+.laugh{font-size:76px;display:inline-block;animation:wob 2.2s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.15)}}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:760px;animation:pop .8s .9s both}
+.rule{background:var(--card);border-radius:20px;padding:16px 12px;font-weight:700;font-size:16px;line-height:1.5}
+.rule b{display:block;font-size:30px;margin-bottom:4px}
+.names{width:100%;max-width:560px;text-align:right;animation:pop .8s 1.1s both}
+.names label{display:block;font-weight:700;margin-bottom:8px;color:var(--mute)}
+.names textarea{width:100%;min-height:84px;border-radius:16px;border:2px solid #4a3d99;background:#241b57;color:var(--ink);font:inherit;font-size:17px;padding:12px 14px;resize:vertical}
+@media(max-width:560px){.rules{grid-template-columns:1fr}.rule{display:flex;gap:12px;align-items:center;text-align:right}.rule b{margin:0}}
+</style>
+<section class="scene on" id="intro">
+  <div class="laugh" aria-hidden="true">😂</div>
+  <h1 class="big" aria-label="لعبة من صاحبة الموقف"><span class="w">من</span><span class="w">صاحبة</span><span class="w">الموقف؟</span></h1>
+  <p class="lead">هل أنتِ مستعدة لاكتشاف صاحبة المواقف الطريفة بيننا؟</p>
+  <div class="rules">
+    <div class="rule"><b>1</b>تظهر المواقف واحدًا تلو الآخر</div>
+    <div class="rule"><b>2</b>كل معلمة تختار التصرف الذي يشبهها أكثر</div>
+    <div class="rule"><b>3</b>نكشف الإجابات ونتعرف على صاحبة الموقف</div>
+  </div>
+  <div class="names">
+    <label for="names">أسماء المعلمات المشاركات (اختياري، اسم في كل سطر) لسحب صاحبة الموقف</label>
+    <textarea id="names" placeholder="مثال:&#10;أ. نورة&#10;أ. هدى&#10;أ. سلمى"></textarea>
+  </div>
+  <button class="btn gold" id="start">ابدئي اللعب</button>
+</section>
+
+<!-- QUESTION -->
+<style>
+.top{display:flex;align-items:center;gap:14px}
+.count{font-weight:800;font-size:18px;white-space:nowrap;color:var(--gold)}
+.prog{flex:1;height:14px;background:#2b2166;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold),var(--coral));border-radius:99px;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.qcard{background:var(--card);border-radius:28px;padding:22px 22px 26px;display:flex;gap:18px;align-items:center;position:relative;overflow:hidden}
+.qcard::after{content:"";position:absolute;inset-inline-start:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:var(--coral);opacity:.18}
+.qnum{flex:none;width:68px;height:68px;border-radius:22px;background:var(--gold);color:#3a2a00;font-weight:900;font-size:36px;display:grid;place-items:center;animation:spinIn .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes spinIn{from{transform:rotate(-200deg) scale(0)}to{transform:none}}
+.qtext{font-size:clamp(21px,4.4vw,32px);font-weight:800;line-height:1.5;animation:pop .6s .1s both}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{position:relative;border:0;border-radius:24px;padding:16px 16px 16px;text-align:right;display:flex;flex-direction:column;gap:12px;overflow:hidden;color:#fff;font-weight:700;font-size:clamp(16px,2.8vw,20px);line-height:1.5;animation:pop .6s both;transition:transform .15s,filter .3s}
+.opt:nth-child(1){background:#e2504a;animation-delay:.25s}
+.opt:nth-child(2){background:#1fa886;animation-delay:.35s}
+.opt:nth-child(3){background:#3b86d8;animation-delay:.45s}
+.opt:nth-child(4){background:#9b5de5;animation-delay:.55s}
+.opt .row{display:flex;gap:12px;align-items:flex-start}
+.opt .ltr{flex:none;width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-weight:900;font-size:20px}
+.opt .tx{flex:1}
+.vote{display:flex;align-items:center;gap:10px;justify-content:space-between;background:rgba(0,0,0,.2);border-radius:16px;padding:6px 8px}
+.vote button{width:44px;height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.9);color:#222;font-size:26px;font-weight:900;line-height:1}
+.vote button:active{transform:scale(.9)}
+.vote .n{font-size:30px;font-weight:900;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.vote .n.bump{animation:bump .3s}
+@keyframes bump{50%{transform:scale(1.5)}}
+.bar{position:absolute;inset-inline-start:0;bottom:0;height:8px;width:0;background:#fff;opacity:.9;transition:width 1.2s cubic-bezier(.2,.9,.2,1)}
+.pct{position:absolute;inset-inline-end:14px;top:12px;font-weight:900;font-size:28px;opacity:0;transition:opacity .4s .6s;font-variant-numeric:tabular-nums}
+.opts.rev .pct{opacity:1}
+.opts.rev .vote button{visibility:hidden}
+.opt.win{animation:win 1s .9s both;box-shadow:0 0 0 5px var(--gold),0 0 40px rgba(255,201,77,.6)}
+.opts.rev .opt:not(.win){filter:saturate(.45) brightness(.8)}
+@keyframes win{30%{transform:scale(1.06) rotate(-1.5deg)}60%{transform:scale(1.03) rotate(1.5deg)}100%{transform:scale(1.02)}}
+.crown{position:absolute;inset-inline-end:12px;bottom:14px;font-size:34px;opacity:0;transform:scale(0)}
+.opt.win .crown{animation:crown .6s 1.1s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes crown{to{opacity:1;transform:scale(1) rotate(-12deg)}}
+.hint{text-align:center;color:var(--mute);font-weight:500}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:auto}
+@media(max-width:620px){.opts{grid-template-columns:1fr}.qcard{padding:16px}.qnum{width:54px;height:54px;font-size:28px}}
+</style>
+<section class="scene" id="play">
+  <div class="top"><span class="count" id="count"></span><div class="prog" aria-hidden="true"><i id="prog"></i></div></div>
+  <div class="qcard"><div class="qnum" id="qnum"></div><h2 class="qtext" id="qtext"></h2></div>
+  <p class="hint" id="hint">كل معلمة تختار تصرفها، ثم اضغطي + عند الخيار الذي اخترتِه</p>
+  <div class="opts" id="opts"></div>
+
+  <!-- owner draw -->
+  <style>
+  .owner{background:linear-gradient(135deg,#4b2fb0,#7a3fd0);border-radius:26px;padding:18px;text-align:center;display:none;flex-direction:column;gap:12px;align-items:center;animation:pop .6s both}
+  .owner.on{display:flex}
+  .owner h3{font-size:22px;font-weight:800}
+  .slot{min-width:240px;padding:12px 26px;border-radius:20px;background:#1c1545;font-size:clamp(28px,7vw,46px);font-weight:900;color:var(--gold);min-height:72px;display:grid;place-items:center}
+  .slot.done{animation:win 1s both;color:var(--mint)}
+  </style>
+  <div class="owner" id="owner">
+    <h3>🎤 من صاحبة هذا الموقف؟</h3>
+    <div class="slot" id="slot">؟؟؟</div>
+    <button class="btn gold" id="draw">اسحبي الاسم</button>
+  </div>
+
+  <div class="actions">
+    <button class="btn ghost" id="back">السابق</button>
+    <button class="btn" id="reveal">اكشفي الإجابات</button>
+    <button class="btn gold" id="next" hidden>الموقف التالي</button>
+  </div>
+</section>
+
+<!-- END -->
+<style>
+#end{align-items:center;justify-content:center;text-align:center;gap:20px}
+#end .trophy{font-size:110px;animation:wob 2s ease-in-out infinite}
+#end h2{font-size:clamp(34px,8vw,64px);font-weight:900}
+#end p{font-size:clamp(20px,4vw,30px);font-weight:700;color:var(--gold);max-width:640px;line-height:1.7}
+.sum{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:700px}
+.sum span{background:var(--card);border-radius:99px;padding:8px 16px;font-weight:700;font-size:15px}
+</style>
+<section class="scene" id="end">
+  <div class="trophy" aria-hidden="true">🏆</div>
+  <h2>ختام اللعبة</h2>
+  <p>ليس المهم من صاحبة الموقف، المهم أن نضحك معًا ونصنع ذكريات جميلة</p>
+  <div class="sum" id="sum"></div>
+  <button class="btn gold" id="again">العب من جديد</button>
+</section>
+</main>
+
+<script>
+const Q=[
+{e:"🤔",q:"إذا دخلتِ الفصل ونسيتِ ماذا كنتِ تريدين، ماذا تفعلين؟",o:["أتصرف وكأن كل شيء مخطط له 😂","أسأل الطالبات: وين وصلنا؟","أراجع دفتر التحضير بسرعة.","أضحك على نفسي وأكمل."]},
+{e:"🏖️",q:"لو أعطوكِ إجازة مفاجئة غدًا، أول شيء تفعلينه؟",o:["أنام بدون منبه 😴","أخرج وأغير جو.","أجلس مع القهوة والمسلسل.","أرتب البيت وأقول: هذه فرصتي!"]},
+{e:"🗣️",q:"ما العبارة الأكثر استخدامًا في يومك المدرسي؟",o:["يا بنات انتبهن معي!","آخر مرة أعيد الكلام!","من عندها قلم؟","خلصنا ولا بعد؟ 😂"]},
+{e:"👩‍💼",q:"لو أصبحتِ مديرة المدرسة ليوم واحد، ماذا ستفعلين؟",o:["أعلن يومًا بلا حصص.","أضاعف وقت الفسحة.","أمنع الاجتماعات الطويلة.","أوزع القهوة والحلوى للجميع."]},
+{e:"🔔",q:"عندما تسمعين جرس نهاية الدوام، ماذا تفعلين؟",o:["أجمع أغراضي بسرعة البرق.","أتذكر فجأة أن لدي عملاً لم أنجزه.","أقول: الحمد لله على السلامة!","أخرج وأتذكر أنني نسيت شيئًا في الفصل."]},
+{e:"🤝",q:"إذا طلبت منكِ زميلتكِ المساعدة وأنتِ مشغولة، ماذا تفعلين؟",o:["حاضر، أبشري!","أعطيني خمس دقائق.","أساعدها وأنسى عملي 😂","أقول لها: تعالي ننجزها معًا."]},
+{e:"📽️",q:"إذا تعطّل جهاز العرض أثناء شرحك، ماذا تفعلين؟",o:["أتحول إلى معلمة شرح شفهي.","أطلب المساعدة التقنية فورًا.","أقول: يبدو أن الجهاز يحتاج إجازة!","أبحث عن خطة بديلة."]},
+{e:"🎁",q:"لو ربحتِ جائزة مفاجئة في المدرسة، ماذا تتمنين أن تكون؟",o:["رحلة سياحية.","يوم إجازة إضافي.","قسيمة تسوق.","كوب قهوة فاخر مع هدية جميلة."]},
+{e:"📣",q:"عندما تقول المديرة: أريد اجتماعًا سريعًا، ما أول فكرة تخطر ببالك؟",o:["كم سيستغرق هذا الاجتماع؟ 😂","هل أحضر معي دفتر الملاحظات؟","أكيد هناك تعميم جديد!","يا رب يكون خبرًا جميلًا."]},
+{e:"😎",q:"لو كان بإمكانك وصف يومك المدرسي بإيموجي واحد، ماذا تختارين؟",o:["😂","☕","🤯","❤️"],big:true}
+];
+const L=["أ","ب","ج","د"], $=id=>document.getElementById(id);
+const st={i:0,v:Q.map(()=>[0,0,0,0]),rev:Q.map(()=>false),names:[]};
+
+// background floating emojis
+(function(){const b=$("bg"),s=["📚","✏️","☕","😂","🔔","🍎","⭐","🎒"];
+for(let k=0;k<16;k++){const x=document.createElement("span");x.textContent=s[k%s.length];
+x.style.left=(k*6.4+Math.random()*4)+"%";x.style.animationDuration=(14+Math.random()*16)+"s";x.style.animationDelay=(-Math.random()*20)+"s";b.appendChild(x)}})();
+
+function show(id){document.querySelectorAll(".scene").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
+
+function render(){
+  const i=st.i,d=Q[i],rev=st.rev[i];
+  const play=$("play");play.classList.remove("on");void play.offsetWidth;show("play");
+  $("count").textContent="الموقف "+(i+1)+" من "+Q.length;
+  $("prog").style.width=((i+(rev?1:0))/Q.length*100)+"%";
+  $("qnum").textContent=i+1;
+  $("qtext").textContent=d.q;
+  $("hint").style.display=rev?"none":"";
+  const box=$("opts");box.className="opts"+(rev?" rev":"");box.innerHTML="";
+  const tot=st.v[i].reduce((a,b)=>a+b,0),mx=Math.max(...st.v[i]);
+  d.o.forEach((t,k)=>{
+    const el=document.createElement("div");el.className="opt";el.setAttribute("role","group");el.setAttribute("aria-label","الخيار "+L[k]);
+    el.innerHTML='<div class="row"><span class="ltr">'+L[k]+'</span><span class="tx" style="'+(d.big?'font-size:44px;line-height:1':'')+'"></span></div>'+
+      '<div class="vote"><button type="button" aria-label="زيادة صوت">+</button><span class="n" aria-live="polite">'+st.v[i][k]+'</span><button type="button" aria-label="إنقاص صوت">−</button></div>'+
+      '<span class="pct"></span><span class="crown" aria-hidden="true">👑</span><span class="bar"></span>';
+    el.querySelector(".tx").textContent=t;
+    const [plus,minus]=el.querySelectorAll(".vote button"),n=el.querySelector(".n");
+    const set=v=>{st.v[i][k]=Math.max(0,v);n.textContent=st.v[i][k];n.classList.remove("bump");void n.offsetWidth;n.classList.add("bump")};
+    plus.onclick=()=>set(st.v[i][k]+1);minus.onclick=()=>set(st.v[i][k]-1);
+    box.appendChild(el);
+  });
+  $("reveal").hidden=rev;$("next").hidden=!rev;
+  $("next").textContent=i===Q.length-1?"ختام اللعبة":"الموقف التالي";
+  $("back").style.visibility=i===0?"hidden":"visible";
+  const ow=$("owner");ow.classList.toggle("on",rev&&st.names.length>0);$("slot").textContent="؟؟؟";$("slot").classList.remove("done");
+  if(rev)paint(false);
+}
+
+function paint(fx){
+  const i=st.i,vs=st.v[i],tot=vs.reduce((a,b)=>a+b,0),mx=Math.max(...vs);
+  document.querySelectorAll("#opts .opt").forEach((el,k)=>{
+    const p=tot?Math.round(vs[k]/tot*100):0;
+    el.querySelector(".pct").textContent=p+"%";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.querySelector(".bar").style.width=p+"%"}));
+    if(tot&&vs[k]===mx&&mx>0)el.classList.add("win");
+  });
+  if(fx&&tot)setTimeout(()=>burst(),900);
+}
+
+$("start").onclick=()=>{
+  st.names=$("names").value.split(/\n|،|,/).map(s=>s.trim()).filter(Boolean);
+  st.i=0;render();
+};
+$("reveal").onclick=()=>{
+  const i=st.i;st.rev[i]=true;
+  $("hint").style.display="none";
+  $("opts").classList.add("rev");$("reveal").hidden=true;$("next").hidden=false;
+  $("prog").style.width=((i+1)/Q.length*100)+"%";
+  $("owner").classList.toggle("on",st.names.length>0);
+  paint(true);
+};
+$("next").onclick=()=>{
+  if(st.i<Q.length-1){st.i++;render()}
+  else{
+    const sum=$("sum");sum.innerHTML="";
+    Q.forEach((d,i)=>{const vs=st.v[i],mx=Math.max(...vs);if(mx>0){const k=vs.indexOf(mx);const s=document.createElement("span");s.textContent=(i+1)+" · "+d.o[k];sum.appendChild(s)}});
+    show("end");burst();setTimeout(burst,700);setTimeout(burst,1400);
+  }
+};
+$("back").onclick=()=>{if(st.i>0){st.i--;render()}};
+$("again").onclick=()=>{st.i=0;st.v=Q.map(()=>[0,0,0,0]);st.rev=Q.map(()=>false);show("intro")};
+
+$("draw").onclick=()=>{
+  const slot=$("slot"),btn=$("draw");btn.disabled=true;slot.classList.remove("done");
+  const pick=st.names[Math.floor(Math.random()*st.names.length)];
+  let t=0,steps=26;
+  const tick=()=>{
+    if(t<steps){slot.textContent=st.names[Math.floor(Math.random()*st.names.length)];t++;setTimeout(tick,50+t*t*0.28)}
+    else{slot.textContent=pick;slot.classList.add("done");btn.disabled=false;btn.textContent="اسحبي مرة أخرى";burst()}
+  };tick();
+};
+
+// confetti
+const cv=$("fx"),cx=cv.getContext("2d");let P=[],raf=0;
+function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener("resize",size);size();
+function burst(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cols=["#ffc94d","#ff6b5b","#3ddbb0","#6ec1ff","#c79bff","#fff"],W=cv.width,H=cv.height,d=devicePixelRatio;
+  for(let k=0;k<140;k++){
+    const left=k%2===0;
+    P.push({x:left?0:W,y:H*.75,vx:(left?1:-1)*(6+Math.random()*12)*d,vy:-(10+Math.random()*16)*d,g:.45*d,
+      w:(6+Math.random()*7)*d,h:(10+Math.random()*8)*d,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[k%cols.length],life:140+Math.random()*60});
+  }
+  if(!raf)raf=requestAnimationFrame(loop);
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.life>0&&p.y<cv.height+40);
+  for(const p of P){p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()}
+  raf=P.length?requestAnimationFrame(loop):0;
+}
+</script>
+</body>
+</html>
